@@ -1,29 +1,25 @@
 {
   "schemaVersion": 1,
-  "slug": "game-template",
-  "status": "draft",
-  "title": "Your game title",
-  "shortDescription": "A short invitation to play.",
-  "description": "Describe the player, goal, and main challenge in two or three sentences.",
-  "primaryCategory": "Casual",
-  "categories": [
-    "Casual"
-  ],
+  "slug": "patchwheel-parade",
+  "status": "published",
+  "title": "Patchwheel Parade",
+  "shortDescription": "Turn four patches at a time and stitch a parade banner in two minutes.",
+  "description": "Tap a seam to spin four quilt squares clockwise. Match the little pattern card to stitch a panel onto your banner. Finish all twelve before time runs out and use fewer turns for a higher score.",
+  "primaryCategory": "Puzzle",
+  "categories": ["Puzzle", "Casual"],
   "dimension": "2D",
   "controls": [
-    "Describe keyboard controls.",
-    "Describe touch controls."
+    "Tap or click a pin where four squares meet. Use Undo to take back a turn or Hint for a suggestion.",
+    "Use the arrow keys to select a pin and Space or Enter to turn it. Press Z to undo, H for a hint, Escape to pause, M for sound or R to restart."
   ],
   "languages": "English, Russian",
-  "saveNote": "Describe what is saved locally.",
-  "coverAlt": "Describe the game cover.",
-  "accent": "lime",
+  "saveNote": "Your best score, language and sound settings stay on this device. Each new game starts with the first pattern.",
+  "coverAlt": "Patchwheel Parade lettering beside a quilt of flowers, stars, leaves, moons and a heart on a sewing table.",
+  "accent": "coral",
   "startQuery": "",
   "featured": false,
   "showSource": false,
-  "supportedDevices": [
-    "desktop",
-    "mobile"
-  ],
-  "useCustomDomain": true
+  "supportedDevices": ["desktop", "mobile"],
+  "useCustomDomain": true,
+  "lastModified": "2026-12-25"
 }

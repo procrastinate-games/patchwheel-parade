@@ -1,26 +1,32 @@
-# Make a new game
+# Patchwheel Parade
 
-1. Choose **Use this template → Create a new repository**, select **procrastinate-games**, make it public, and name it with a kebab-case game slug.
-2. Install the skill in the new repository: `npx skills add playableintelligence/game-creator` (optionally `-a claude-code`, `-a codex` or another agent).
-3. Ask your AI: “Make a game about X”. It follows `AGENTS.md`, [GAME-CREATOR.md](GAME-CREATOR.md), and [LOCALIZATION.md](LOCALIZATION.md): plans the game with you, builds it in English and Russian with a globe language selector, fills the English catalog text in `public/game.json` and sets `status` to `published`.
-4. Push to `main`. The shared [game-publisher](https://github.com/procrastinate-games/game-publisher) workflow tests, builds and publishes it, then refreshes the portal automatically.
+A two-minute quilting puzzle for [Games to Procrastinate To](https://procrastinate.games/).
 
-Your game URL is `https://<repository-name>.procrastinate.games/`. See **Actions → Publish game** for progress. No per-game Cloudflare setup or tokens are needed.
+## Play
 
-The template contains no game code: the skill scaffolds the engine it picks with you (canvas, Phaser, Three.js, DOM…). Until then `status` is `draft` and CI only checks `public/game.json`. `hidden` publishes a game without a portal card. Include a 960×600 `public/cover.webp`; otherwise the portal captures the running game.
+Open dist/index.html after building or open the packaged HTML directly in a modern browser. Press Start and match the miniature pattern. Each pin rotates the four surrounding squares clockwise. A finished panel stitches itself onto your banner. Finish all twelve before time runs out.
 
-Every new game starts in **English** on a fresh launch and offers **English / Русский** through a visible **globe language button** in its main menu and in-game pause/settings menu. Remember the player's choice across reloads and new runs without resetting game progress. Both languages cover the entire player-facing experience and meet the **same quality standard** for natural language, clarity and the game's intended style/humor. Edit while writing; check all text before the first release, then focus later reviews on changes and affected context. See [the full language and editorial standard](LOCALIZATION.md). Only these two languages are required for now.
+Use touch or mouse, or select a pin with the arrow keys and press Space or Enter. Z undoes the last turn, H requests a hint, Escape pauses, M toggles audio and R restarts. The globe switches between English and Russian. Language, mute preference and personal best are stored on this device when browser storage is available.
 
-The template's draft catalog is a placeholder. Set `languages` to `English, Russian` for a published game only after both versions have been implemented and verified; catalog prose itself stays in English.
+A panel earns 100 points plus up to 50 more. Each extra turn beyond the minimum and each hint costs 10 bonus points. Undo removes a turn from the count. The highest possible score is 1,800.
 
-Keep `useCustomDomain: true` in `public/game.json`. The shared publisher creates the Workers Custom Domain and verifies HTTPS before refreshing the portal. Worker names stay `pg-<slug>` and workers.dev remains available. Do not manually add per-game DNS records or a second deploy workflow. Existing games without this flag keep their current origins; changing an existing origin requires an explicit migration decision.
+## Build and test
 
-Do not copy a platform game list into game instructions. Read the live catalog at https://procrastinate.games/catalog-manifest.json and verify game details with its live game.json.
+Use Node.js 24 and npm with an installed Chrome or Chromium browser. On systems without /usr/bin/chromium, set BOOP_CHROME to the browser executable.
 
-## One source of platform rules
+```sh
+npm ci
+npm test
+npm run build
+npm run dev
+```
 
-Edit shared policy in [PLATFORM.md](PLATFORM.md), with [localization](LOCALIZATION.md) and [versioning](VERSIONING.md) standards in this same repository. Each game's AGENTS.md loads the current central policy at session start, pinned to one resolved commit for that session, then applies its local architecture and approved exceptions. Template descendants do not sync themselves; this loader is the bridge. Agents report unavailable policy access rather than claiming an automatic sync occurred.
+Run `npm run verify:levels` for an independent exhaustive check of every minimum turn count. The test command runs the unit suite, builds the single-page game and exercises it in Chromium. To run one stage, use npm run test:unit or, after building, npm run test:browser. Browser captures go to output/. The build has no runtime dependency on the development server. To test hosting, serve dist/ as static files, for example with npm run preview. No build step publishes the game.
 
-Public game updates require a semantic version and a 1–3 bullet CHANGELOG entry, tied to the deployed commit; pushing directly to main remains supported. See [VERSIONING.md](VERSIONING.md). Documentation-only work does not create a game release. [TODO.md](TODO.md) tracks existing-game adoption and the remaining publisher/portal/feedback integration.
+## Project
 
-Browse the collection at [Games to Procrastinate To](https://procrastinate.games/). Keep this link in each generated game README. The shared publisher supplies SEO metadata and sitemaps for published games; see PLATFORM.md.
+VITE_GAME_VERSION overrides the local package version. Local builds use the version in package.json.
+
+All patchwork, interface illustrations and effects were made for this game. The instrumental loop was generated for Patchwheel Parade using Sound. The engine is Phaser and the bundled fonts are Fraunces and Nunito. See public/NOTICE.txt for license details.
+
+[Play Patchwheel Parade](https://patchwheel-parade.procrastinate.games/)

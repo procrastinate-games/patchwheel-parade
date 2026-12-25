@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff0d3">
+  <title>Patchwheel Parade</title>
+</head>
+<body data-mode="title">
+  <div id="desk" aria-hidden="true"></div>
+  <main>
+    <div id="tools">
+      <div id="language">
+        <button id="locale" class="round" data-icon="world" aria-expanded="false" aria-controls="lang-list" data-label="language"></button>
+        <div id="lang-list" hidden>
+          <button data-lang="en" lang="en">English</button>
+          <button data-lang="ru" lang="ru">Русский</button>
+        </div>
+      </div>
+      <button id="sound" class="round" data-icon="sound"></button>
+    </div>
+
+    <section id="title">
+      <div id="intro">
+        <div class="kicker"><i>✦</i><span data-t="format"></span><i>✦</i></div>
+        <h1>Patchwheel<br><span>Parade</span></h1>
+        <p data-t="instruction"></p>
+        <button id="start" class="primary"><i data-icon="play"></i><span data-t="start"></span></button>
+        <div class="record"><i data-icon="trophy"></i><span data-t="best"></span> <b class="best"></b></div>
+      </div>
+      <div id="sampler" class="bound">
+        <canvas id="sample" width="900" height="900" aria-hidden="true"></canvas>
+      </div>
+      <small id="version"></small>
+    </section>
+
+    <section id="run" hidden>
+      <header>
+        <div id="clock"><i data-icon="clock"></i><span id="time">2:00</span></div>
+        <div id="points"><span data-t="score"></span> <b id="score">0</b></div>
+        <div class="spacer"></div>
+        <button class="round" id="restart" data-icon="restart" data-label="restart"></button>
+        <button class="round" id="pause" data-icon="pause" data-label="pause"></button>
+      </header>
+      <div id="tray">
+        <div id="reference">
+          <div id="card">
+            <h2 data-t="target"></h2>
+            <canvas id="target" width="480" height="480"></canvas>
+          </div>
+          <div id="stats">
+            <div class="panel"><span data-t="panel"></span> <b id="number"></b> <span class="divider">/</span> <span id="total"></span></div>
+            <div class="turns"><span data-t="turns"></span> <b id="turns"></b> <em>·</em> <span data-t="par"></span> <b id="par"></b></div>
+            <div id="message" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="bound" id="quilt">
+          <div id="board" tabindex="0"></div>
+          <div id="reward" hidden></div>
+        </div>
+        <div id="actions">
+          <button id="undo"><i data-icon="undo"></i><span data-t="undo"></span></button>
+          <button id="hint"><i data-icon="hint"></i><span data-t="hint"></span></button>
+        </div>
+      </div>
+      <canvas id="banner" width="1680" height="145"></canvas>
+    </section>
+    <section id="result" hidden>
+      <div class="paper">
+        <h2 id="headline"></h2>
+        <div id="pauseInfo">
+          <p data-t="instruction"></p>
+          <p data-t="scoring"></p>
+          <p data-t="keys"></p>
+          <button id="resume" class="primary"><i data-icon="play"></i><span data-t="resume"></span></button>
+        </div>
+        <div id="summary">
+          <canvas id="finished" width="1680" height="145"></canvas>
+          <p id="count"></p>
+          <div id="finalScore"></div>
+          <div class="record"><i data-icon="trophy"></i><span data-t="best"></span> <b class="best"></b></div>
+          <button id="again" class="primary"><i data-icon="restart"></i><span data-t="again"></span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

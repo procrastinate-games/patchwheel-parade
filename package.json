@@ -1,0 +1,27 @@
+{
+  "name": "patchwheel-parade",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "npm run test:unit && npm run build && npm run test:browser",
+    "check": "node scripts/validate-architecture.mjs",
+    "test:unit": "node --test tests/logic.test.js",
+    "test:browser": "node --test tests/browser.test.js",
+    "verify:levels": "node scripts/verify-levels.mjs",
+    "cover": "node scripts/cover.mjs"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^6.0.0",
+    "@fontsource/nunito": "^6.0.0",
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^7.3.1",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true
+}
